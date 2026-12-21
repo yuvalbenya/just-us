@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, .dark {
+  --c-bg: 33 25 29;
+  --c-card: 56 40 46;
+  --c-fg: 255 244 237;
+  --c-muted: 196 172 170;
+  --c-line: 255 244 237;
+  color-scheme: dark;
+}
+.light {
+  --c-bg: 255 244 237;
+  --c-card: 255 255 255;
+  --c-fg: 33 25 29;
+  --c-muted: 120 96 100;
+  --c-line: 33 25 29;
+  color-scheme: light;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-ink font-sans text-cream antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+.light body { background-image: radial-gradient(circle at 80% -10%, rgba(232,182,169,.35), transparent 50%); }
+.dark body { background-image: radial-gradient(circle at 80% -10%, rgba(182,108,120,.18), transparent 45%); }
+
+input, textarea, select { font: inherit; }
+input[type='date'], input[type='time'], input[type='datetime-local'] { direction: rtl; min-height: 3rem; }
+::-webkit-calendar-picker-indicator { filter: invert(.7); }
+.light ::-webkit-calendar-picker-indicator { filter: none; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-2xl border border-line/10 bg-ink/60 px-4 py-3 text-cream placeholder:text-muted/60
+      outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/30;
+  }
+  .light .input { @apply bg-white; }
+  .label { @apply mb-1.5 block text-sm font-medium text-muted; }
+  .card { @apply rounded-3xl border border-line/5 bg-card shadow-soft; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 6.5rem); }
+  .text-gradient { @apply bg-gradient-to-l from-peach to-rose bg-clip-text text-transparent; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgb(var(--c-line) / .05) 25%, rgb(var(--c-line) / .12) 50%, rgb(var(--c-line) / .05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }

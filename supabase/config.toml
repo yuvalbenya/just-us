@@ -1,0 +1,9 @@
+# Used by the Supabase CLI (supabase link / db push). Public sign-up is disabled.
+project_id = "just-us"
+
+[auth]
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false

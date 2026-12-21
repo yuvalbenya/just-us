@@ -23,7 +23,7 @@ npm run dev               # http://localhost:5173
 
 1. פותחים פרויקט חדש ב-[supabase.com](https://supabase.com) (מסלול Free). ב-Region מומלץ לבחור Frankfurt או אזור קרוב אחר.
 2. **מריצים את המיגרציות לפי הסדר** ב-SQL Editor, כל קובץ בנפרד:
-   `0001_schema.sql` ← `0002_security.sql` ← `0003_logic.sql` ← `0004_cron_storage_realtime.sql`
+   `0001_schema.sql` ← `0002_security.sql` ← `0003_logic.sql` ← `0004_cron_storage_realtime.sql` ← `0005_hardening.sql`
    לחלופין, עם ה-CLI: `supabase link --project-ref <ref>` ואז `supabase db push`.
 3. **מכבים הרשמה ציבורית:** ב-Dashboard נכנסים ל-Authentication ← Sign In / Providers ומכבים את **Allow new users to sign up**. בנוסף, ב-Email מכבים את Confirm email (המשתמשים נוצרים מאומתים).
    גם אם מישהו יירשם איכשהו, ה-RLS לא יאפשר לו לקרוא שום דבר, כי כל הגישה מותנית בחברות במרחב הזוגי.
